@@ -15,12 +15,12 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
-VERSION = '1.2.1'
+VERSION = '1.1.5'
 MAX_ROWS = 5000
 MONEY = ('spend', 'revenue')
 COUNTS = ('impressions', 'clicks', 'orders', 'click_orders')
 NUMERIC = MONEY + COUNTS
-SCOPES = ('currency', 'product', 'account', 'period', 'attribution', 'click_scope')
+SCOPES = ('market', 'currency', 'product', 'account', 'period', 'attribution', 'click_scope')
 ALIASES = {
     'creative': ['素材ID', '素材名称', '素材', 'creative_id', 'creative', 'ad_id'],
     'spend': ['消耗', '花费', '广告消耗', 'spend', 'cost'],
@@ -28,7 +28,8 @@ ALIASES = {
     'clicks': ['点击次数', '点击量', '点击', 'clicks', 'destination_clicks'],
     'orders': ['订单数', '订单', '购买数', 'purchases', 'orders'],
     'click_orders': ['点击归因订单数', 'click_attributed_orders'],
-    'revenue': ['广告归因成交金额', '成交金额', '销售额', 'revenue'],
+    'revenue': ['广告归因成交金额', '广告归因销售额', 'ad_revenue', 'attributed_revenue', '成交金额', '销售额', 'revenue'],
+    'market': ['市场', '国家', '目标市场', 'market', 'country', 'marketplace'],
     'currency': ['币种', 'currency'], 'product': ['商品ID', '商品', 'product_id'],
     'account': ['账户', '广告账户', 'account', 'account_id'],
     'period': ['统计期', '统计周期', '日期', 'period', 'date'],
@@ -152,7 +153,7 @@ def metrics(row):
     }
 
 
-def analyze(table, sheet='CSV', target_roas=None, target_cpa=None):
+def analyze(table, sheet='CSV', target_roas=None, target_cpa=None, revenue_scope=None):
     warnings, mapping = [], {}
     header = table[0]
     for field, aliases in ALIASES.items():
@@ -163,6 +164,12 @@ def analyze(table, sheet='CSV', target_roas=None, target_cpa=None):
             mapping[field] = next(index for alias in aliases for index in hits if normalize(header[index]) == normalize(alias))
             if len(hits) > 1:
                 warnings.append(f'识别字段“{field}”存在多列，使用“{header[mapping[field]]}”，其余列未参与分组或计算。')
+    if 'revenue' in mapping:
+        revenue_column = normalize(header[mapping['revenue']])
+        explicit_ad_revenue = {normalize(x) for x in ('广告归因成交金额', '广告归因销售额', 'ad_revenue', 'attributed_revenue')}
+        if revenue_column not in explicit_ad_revenue and revenue_scope != 'ad-attributed':
+            del mapping['revenue']
+            warnings.append('成交金额或销售额未明确属于广告归因，未用于广告回报计算；店铺总成交和自然成交不能代入。请核实后使用明确列名，或显式提供--revenue-scope ad-attributed。')
     if not any(field in mapping for field in NUMERIC):
         raise ValueError('未识别到原始指标。请至少提供消耗、展示次数、点击次数、订单数或成交金额一列。')
     missing = [LABELS[field] for field in NUMERIC if field not in mapping]
@@ -237,7 +244,7 @@ def analyze(table, sheet='CSV', target_roas=None, target_cpa=None):
         output_groups.append({'scope': dict(zip(SCOPES, key)), 'rows': members, 'row_count': len(members),
                               'known_totals': known, 'coverage': coverage, 'metrics': metrics(complete)})
     if any(row[field] == '未注明' for row in rows for field in SCOPES):
-        warnings.append('部分币种、商品、账户、统计期、归因窗口或点击口径未注明；分组相同不证明原始口径相同。')
+        warnings.append('部分市场、币种、商品、账户、统计期、归因窗口或点击口径未注明；分组相同不证明原始口径相同。')
     return {'version': VERSION, 'execution': '本地计算，未调用DeepSeen', 'sheet': sheet, 'row_count': len(rows),
             'targets': {'roas': target_roas, 'cpa': target_cpa}, 'warnings': list(dict.fromkeys(warnings)), 'groups': output_groups}
 
@@ -280,7 +287,7 @@ def render(report):
     for number, group in enumerate(report['groups'], 1):
         scope = group['scope']
         lines += ['', f'## 范围{number}：{safe(scope["currency"])} · {safe(scope["product"])}', '',
-                  '账户：' + safe(scope['account']) + '；统计期：' + safe(scope['period']) + '；归因：' + safe(scope['attribution']) + '；点击口径：' + safe(scope['click_scope']), '',
+                  '市场：' + safe(scope['market']) + '；账户：' + safe(scope['account']) + '；统计期：' + safe(scope['period']) + '；归因：' + safe(scope['attribution']) + '；点击口径：' + safe(scope['click_scope']), '',
                   '| 原始指标 | 已知合计 | 有数据行/总行 |', '|---|---:|---:|']
         for field in NUMERIC:
             count = group['coverage'][field]
@@ -316,11 +323,13 @@ def positive(text):
             raise InvalidOperation
         return value
     except InvalidOperation:
-        raise argparse.ArgumentTypeError('目标必须是大于0的有限数值。')
+        english = '--lang=en' in sys.argv or any(x == '--lang' and i+1 < len(sys.argv) and sys.argv[i+1] == 'en' for i,x in enumerate(sys.argv))
+        raise argparse.ArgumentTypeError('The target must be finite and greater than zero.' if english else '目标必须是大于0的有限数值。')
 
 
 def main():
-    parser = argparse.ArgumentParser(description='本地广告报表基础诊断，不联网、不调用付费接口。')
+    parser = argparse.ArgumentParser(description='Local ad-report analysis / 本地投流诊断; no network or paid calls.')
+    parser.add_argument('--lang', choices=['zh-CN','en'], default='zh-CN')
     parser.add_argument('input', type=Path)
     parser.add_argument('--sheet')
     parser.add_argument('--target-roas', type=positive)
@@ -328,6 +337,7 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--json-output', type=Path)
     parser.add_argument('--demo', action='store_true', help='将输入和报告明确标为虚构演示数据')
+    parser.add_argument('--revenue-scope', choices=['ad-attributed'], help='仅在用户已核实普通成交金额属于广告归因后使用；不能用于店铺总成交')
     args = parser.parse_args()
     try:
         for output in [args.output, args.json_output]:
@@ -338,9 +348,17 @@ def main():
         if args.output and args.json_output and args.output.resolve() == args.json_output.resolve():
             raise ValueError('Markdown与JSON输出路径不能相同。')
         table, sheet = load_table(args.input, args.sheet)
-        report = analyze(table, sheet, args.target_roas, args.target_cpa)
+        report = analyze(table, sheet, args.target_roas, args.target_cpa, args.revenue_scope)
         report['data_kind'] = '虚构示例' if args.demo else '用户提供数据'
-        markdown = render(report)
+        if args.lang == 'en':
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('report_en', Path(__file__).with_name('report_en.py'))
+            presentation = importlib.util.module_from_spec(spec); spec.loader.exec_module(presentation)
+            render_en, localized_report = presentation.render, presentation.localized_report
+            markdown = render_en(report, safe)
+            report = localized_report(report)
+        else:
+            markdown = render(report)
         if args.output:
             args.output.write_text(markdown, encoding='utf-8')
         if args.json_output:
@@ -348,7 +366,14 @@ def main():
         print(markdown)
         return 0
     except (ValueError, OSError, csv.Error, KeyError, IndexError, zipfile.BadZipFile, ET.ParseError, UnicodeError) as error:
-        print('未完成分析：' + str(error), file=sys.stderr)
+        if args.lang == 'en':
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('report_en', Path(__file__).with_name('report_en.py'))
+            presentation = importlib.util.module_from_spec(spec); spec.loader.exec_module(presentation)
+            diagnostic = presentation.diagnostic
+            print('Analysis incomplete: ' + diagnostic(str(error)), file=sys.stderr)
+        else:
+            print('未完成分析：' + str(error), file=sys.stderr)
         return 2
 
 

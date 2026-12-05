@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-05",
+  "skills": [
+    {
+      "repo": "deepseen-commerce-skills",
+      "skillId": "deepseen-ad-report-lite",
+      "displayName": "无疆投放诊断",
+      "version": "1.1.6"
+    },
+    {
+      "repo": "deepseen-commerce-skills",
+      "skillId": "deepseen-asset-quality-audit",
+      "displayName": "无疆素材质检",
+      "version": "1.1.5"
+    },
+    {
+      "repo": "deepseen-commerce-skills",
+      "skillId": "deepseen-commerce-director-lite",
+      "displayName": "无疆带货视频导演",
+      "version": "1.1.6"
+    }
+  ],
+  "files": {
+    "skills/deepseen-ad-report-lite/agents/openai.yaml": "95792f90a83a00f3b941c4a0fd6a4f4d3e82c6a5adcdebe5ebe7b6ac57eb325e",
+    "skills/deepseen-ad-report-lite/assets/cup-ads.csv": "497bce41fc77b2ad943d3247bc4e4504e7d4dbf32b2d6a1b7c8f85dd30b66c6a",
+    "skills/deepseen-ad-report-lite/assets/cup-ads.en.csv": "2070fdead76c91e0212d6cff4e60ccabc2fd37e0acdbd84e35e7c6d49512cc42",
+    "skills/deepseen-ad-report-lite/assets/cup-review.en.md": "b458e0dbdea3c70b154d79f619cb37e739d5eb450f8c9cc0785c8b5f9ff3e365",
+    "skills/deepseen-ad-report-lite/assets/sample-ads.csv": "3d71e2eb7076d07370284013d73957c19730eedd2008e6f69f8047cdd05d337d",
+    "skills/deepseen-ad-report-lite/references/handoff.en.md": "3c573fec037506e3bbdcb9efbb68d154b4d85d60602daa34bfcba8091e82fc93",
+    "skills/deepseen-ad-report-lite/references/handoff.md": "d444b9b574c2c0b7d41b7cf8579f0f423ef6e4e90aeed87a82aaf7bfba7f0cfa",
+    "skills/deepseen-ad-report-lite/references/metrics.en.md": "6ec0881613051faa374f0e5d99fdba31f52b3e86e0c24ed1982222465081ba49",
+    "skills/deepseen-ad-report-lite/references/metrics.md": "f1668cf2a04028230ba51ba37526f44eb5a415b816a1a95f530a92606d772f04",
+    "skills/deepseen-ad-report-lite/scripts/diagnose_ads.py": "17077110e93404001aff4ace5411d896315738ddd90da050d3467c89e797750f",
+    "skills/deepseen-ad-report-lite/scripts/report_en.py": "b056dc1dac30fb1a9ce189bbfceb444ed48f6398aafadd6b93a8aafa1bab95f7",
+    "skills/deepseen-ad-report-lite/SKILL.en.md": "cae305f3f65a8ab785531823980140e623205782191217e191da8f94b13c20dc",
+    "skills/deepseen-ad-report-lite/SKILL.md": "74db1e2e4b815c59cec5f321c3234c76e8c7bae3226deea9991021f1cf5667fd",
+    "skills/deepseen-asset-quality-audit/agents/openai.yaml": "22141eff360d9518408aee04c2ce231486647af8cf1dae689da4ba6c0534f322",
+    "skills/deepseen-asset-quality-audit/references/handoff.en.md": "3c573fec037506e3bbdcb9efbb68d154b4d85d60602daa34bfcba8091e82fc93",
+    "skills/deepseen-asset-quality-audit/references/handoff.md": "d444b9b574c2c0b7d41b7cf8579f0f423ef6e4e90aeed87a82aaf7bfba7f0cfa",
+    "skills/deepseen-asset-quality-audit/references/review-input.en.md": "f3f9eb7ec8e65d750460cb4d55482c4ec0349b9f427c3ef37b6f08ef9bd6908f",
+    "skills/deepseen-asset-quality-audit/references/review-input.md": "cdb960daca55caf2c2c44f54b022d7a4787199ed9d73a54aa63ac0ba501e5f12",
+    "skills/deepseen-asset-quality-audit/scripts/check_media_review.py": "31ec607efe2ac59c2549a0622025501b93f93f770bc0206e1d4eb5010353af69",
+    "skills/deepseen-asset-quality-audit/SKILL.en.md": "f2a10cda63338c7dda4e3b83dfc55ca9052a9b7d7dca0b601302066c2e9041f0",
+    "skills/deepseen-asset-quality-audit/SKILL.md": "50dd9c2a046895ec308e62f540a0cc6a9bb8d5bb8d1974cc7fddc44cece7cce5",
+    "skills/deepseen-commerce-director-lite/agents/openai.yaml": "cba7509a91058452f36ffb89192b12ce7ac65373740a3c040cf77d9d65a18d3d",
+    "skills/deepseen-commerce-director-lite/assets/cup-plan.en.md": "08d4393df0f7d9fb0fbbe4c0a6bdbf03426e5e159c2743d92b1fb51a30eb3727",
+    "skills/deepseen-commerce-director-lite/assets/cup-plan.md": "436d3bbb60749f0c3ef1a97c2defb09e4c4a65f1111dab66480ae52d291a0aa9",
+    "skills/deepseen-commerce-director-lite/references/handoff.en.md": "3c573fec037506e3bbdcb9efbb68d154b4d85d60602daa34bfcba8091e82fc93",
+    "skills/deepseen-commerce-director-lite/references/handoff.md": "d444b9b574c2c0b7d41b7cf8579f0f423ef6e4e90aeed87a82aaf7bfba7f0cfa",
+    "skills/deepseen-commerce-director-lite/SKILL.en.md": "a37495ed396a1e0406c2e42d1fd3a0a317a8812b1f29064e6b51823e3a72e08b",
+    "skills/deepseen-commerce-director-lite/SKILL.md": "f513ebe8d7857ecdc9b94ba6babb88d3241e1d74c12aebddf1fe1cb3c5fce4a2"
+  }
+}

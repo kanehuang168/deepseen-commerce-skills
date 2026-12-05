@@ -1,35 +1,38 @@
-# DeepSeen TikTok卖家 Skills
+# 无疆技能系列 · Wujiang Skills
 
-简体中文 | [English](README.en.md)
+[English](README.en.md) · 作者：祥子 / 跨境无疆 / DeepSeen
 
-作者：祥子｜跨境无疆 & DeepSeen AI 创始人，开发 [DeepSeen.ai](https://deepseen.ai) 跨境电商内容创作平台。
+无疆技能系列总入口：按中文名称发现技能，按保留的英文标识安装。原仓库名 `deepseen-commerce-skills` 与既有安装地址继续有效。系列既包含 CRAFT 做专家的方法，也包含选品、创作和投放等独立业务技能。
 
-产品品牌：DeepSeen
+## CRAFT 五步
 
-当前主要面向TikTok跨境卖家：发现机会、验证商品、制作带货内容，并用实际投放结果复盘。每个环节可独立使用，不强制跑完整套流程。
+| 环节 | 正式中文名称 | 英文标识 | 公开与验收状态 |
+|---|---|---|---|
+| C 选场景 | 无疆司南 | `wujiang-sinan` | 本地候选；尚未公开发布，未宣称完成真实宿主验收 |
+| R 配资源 | 无疆权度 | `wujiang-quandu` | 本地候选；已做包检查，尚未完成真实宿主业务验收 |
+| A 建智库 | 无疆典藏 | `wujiang-knowledge-manager` | 已公开；已有合成资料 WorkBuddy 界面验收 |
+| F 造技能 | 无疆百炼 | `deepseen-bailian` | 已公开；已有合成任务 WorkBuddy 界面验收 |
+| T 带专家 | 无疆师匠 | `wujiang-expert-builder` | 本地安装；尚未公开发布独立验收包 |
 
-## 三个专题入口，四个独立Skill
+“权务”是对话中的误写，配资源技能正式名称为**无疆权度**；“无疆智库”现名**无疆典藏**；T 环节保留**无疆师匠**，未将讨论过的“进化”自动视为改名决定。
 
-| 产品入口 | 对应Skill | 从哪里开始 |
-|---|---|---|
-| [DeepSeen 选品参谋](https://github.com/kanehuang168/deepseen-product-advisor) | 选品参谋：商机探测＋商品验证合一 | 没有商品找方向；已有商品直接验证 |
-| [DeepSeen 带货创作](https://github.com/kanehuang168/deepseen-commerce-creative) | 剧本导演、成品质检，各自独立 | 确认商品事实与原稿后规划，取得成片再质检 |
-| [DeepSeen 投放诊断](https://github.com/kanehuang168/deepseen-ad-diagnosis) | 投流报表诊断与复盘 | 读取自有报表，不混广告归因成交与店铺总成交 |
+## 当前公开技能
 
-正式名称保持简洁；“面向TikTok跨境卖家”放在描述、示例和搜索关键词里。选品参谋的两个模式按需选择，不捆绑运行或重复买数据。
+| 中文名称 | 英文标识 | 公开版本 | 安装入口 |
+|---|---|---|---|
+| 无疆百炼 | `deepseen-bailian` | 1.5.2 | [仓库](https://github.com/kanehuang168/deepseen-bailian) |
+| 无疆吸星大法 | `deepseen-xixing` | 1.0.11 | [仓库](https://github.com/kanehuang168/deepseen-xixing) |
+| 无疆深知灼见 | `deepseen-shenzhizhuojian` | 1.0.9 | [仓库](https://github.com/kanehuang168/deepseen-shenzhizhuojian) |
+| 无疆项目管理 | `deepseen-project-manager` | 1.0.9 | [仓库](https://github.com/kanehuang168/deepseen-project-manager) |
+| 无疆选品参谋 | `deepseen-product-advisor-lite` | 1.0.6 | [仓库](https://github.com/kanehuang168/deepseen-product-advisor) |
+| 无疆素材质检 | `deepseen-asset-quality-audit` | 1.1.5 | [仓库](https://github.com/kanehuang168/deepseen-commerce-creative) |
+| 无疆带货视频导演 | `deepseen-commerce-director-lite` | 1.1.6 | [仓库](https://github.com/kanehuang168/deepseen-commerce-creative) |
+| 无疆投放诊断 | `deepseen-ad-report-lite` | 1.1.6 | [仓库](https://github.com/kanehuang168/deepseen-ad-diagnosis) |
+| 无疆典藏 | `wujiang-knowledge-manager` | 1.13.2 | [仓库](https://github.com/kanehuang168/wujiang-knowledge-manager) |
 
-实际链路：选品参谋 → 剧本导演 → 实际制作 → 成品质检 → 实际投放 → 投放诊断。没有成片或投放数据时明确停在待输入，不能把方案当出片、报表示例当真实销售。详见[同一商品的交接示例](examples/workflow.md)。
+每个专题仓库提供独立安装命令、适用范围和验证说明。公开便携版与网站内核版各自维护版本；数字不同不表示可直接替换。百炼保留 CREATE 六方面，典藏保留 CURATE 建库与反馈闭环。方法系列同步当前本地便携版并做脚本回归；其余本次修改主要为名称与发现性更新，没有借此宣称新增真实宿主验收。
 
-## 独立方法系列
-
-| 产品入口 | 适合解决的问题 |
-|---|---|
-| [DeepSeen 项目管理](https://github.com/kanehuang168/deepseen-project-manager) | 多步骤工作推进、交接、中断恢复和证据验收 |
-| [DeepSeen 深知灼见](https://github.com/kanehuang168/deepseen-shenzhizhuojian) | 复杂决策、反复故障、竞争解释与可逆计划 |
-| [DeepSeen 吸星大法](https://github.com/kanehuang168/deepseen-xixing) | 资料理解、小范围试用和证据回归 |
-| [DeepSeen 百炼](https://github.com/kanehuang168/deepseen-bailian) | 搜索、整合或通过访谈提炼经验，创建并试用 Skill |
-
-方法系列不限定行业，也不要求电商任务必须经过三个额外步骤。每个入口独立安装，不包含DeepSeen私有控制面、客户案例或隐含费用授权。
+机器可读目录：[skills-catalog.json](skills-catalog.json)。历史搜索词：无疆智库、DeepSeen 百炼、DeepSeen 吸星大法、DeepSeen 深知灼见、DeepSeen 项目管理、DeepSeen 选品参谋、DeepSeen 带货创作、DeepSeen 投放诊断。
 
 ## 原有安装兼容
 

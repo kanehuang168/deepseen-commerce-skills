@@ -1,0 +1,3 @@
+interface:
+  display_name: 无疆投放诊断
+  short_description: 核算投放报表并定位应复核的问题，不自动调整广告。

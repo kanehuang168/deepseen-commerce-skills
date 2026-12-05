@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-05",
+  "skills": [
+    {
+      "repo": "deepseen-bailian",
+      "skillId": "deepseen-bailian",
+      "displayName": "无疆百炼",
+      "previousTitle": "无疆百炼",
+      "version": "1.5.2",
+      "url": "https://github.com/kanehuang168/deepseen-bailian",
+      "releaseType": "portable"
+    },
+    {
+      "repo": "deepseen-xixing",
+      "skillId": "deepseen-xixing",
+      "displayName": "无疆吸星大法",
+      "previousTitle": "DeepSeen 吸星大法",
+      "version": "1.0.11",
+      "url": "https://github.com/kanehuang168/deepseen-xixing",
+      "releaseType": "portable"
+    },
+    {
+      "repo": "deepseen-shenzhizhuojian",
+      "skillId": "deepseen-shenzhizhuojian",
+      "displayName": "无疆深知灼见",
+      "previousTitle": "DeepSeen 深知灼见",
+      "version": "1.0.9",
+      "url": "https://github.com/kanehuang168/deepseen-shenzhizhuojian",
+      "releaseType": "portable"
+    },
+    {
+      "repo": "deepseen-project-manager",
+      "skillId": "deepseen-project-manager",
+      "displayName": "无疆项目管理",
+      "previousTitle": "DeepSeen 项目管理",
+      "version": "1.0.9",
+      "url": "https://github.com/kanehuang168/deepseen-project-manager",
+      "releaseType": "portable"
+    },
+    {
+      "repo": "deepseen-product-advisor",
+      "skillId": "deepseen-product-advisor-lite",
+      "displayName": "无疆选品参谋",
+      "previousTitle": "DeepSeen 选品参谋",
+      "version": "1.0.6",
+      "url": "https://github.com/kanehuang168/deepseen-product-advisor",
+      "releaseType": "portable"
+    },
+    {
+      "repo": "deepseen-commerce-creative",
+      "skillId": "deepseen-asset-quality-audit",
+      "displayName": "无疆素材质检",
+      "previousTitle": "成品质检",
+      "version": "1.1.5",
+      "url": "https://github.com/kanehuang168/deepseen-commerce-creative",
+      "releaseType": "portable"
+    },
+    {
+      "repo": "deepseen-commerce-creative",
+      "skillId": "deepseen-commerce-director-lite",
+      "displayName": "无疆带货视频导演",
+      "previousTitle": "无疆带货视频导演",
+      "version": "1.1.6",
+      "url": "https://github.com/kanehuang168/deepseen-commerce-creative",
+      "releaseType": "portable"
+    },
+    {
+      "repo": "deepseen-ad-diagnosis",
+      "skillId": "deepseen-ad-report-lite",
+      "displayName": "无疆投放诊断",
+      "previousTitle": "投流报表诊断简版",
+      "version": "1.1.6",
+      "url": "https://github.com/kanehuang168/deepseen-ad-diagnosis",
+      "releaseType": "portable"
+    },
+    {
+      "repo": "wujiang-knowledge-manager",
+      "skillId": "wujiang-knowledge-manager",
+      "displayName": "无疆典藏",
+      "previousTitle": "无疆典藏",
+      "version": "1.13.2",
+      "url": "https://github.com/kanehuang168/wujiang-knowledge-manager",
+      "releaseType": "portable"
+    },
+    {
+      "displayName": "无疆司南",
+      "skillId": "wujiang-sinan",
+      "version": "1.0.1",
+      "url": null,
+      "releaseType": "local-candidate",
+      "public": false
+    },
+    {
+      "displayName": "无疆权度",
+      "skillId": "wujiang-quandu",
+      "version": "0.1.1",
+      "url": null,
+      "releaseType": "local-candidate",
+      "public": false
+    },
+    {
+      "displayName": "无疆师匠",
+      "skillId": "wujiang-expert-builder",
+      "version": "1.0.1",
+      "url": null,
+      "releaseType": "local-candidate",
+      "public": false
+    }
+  ]
+}

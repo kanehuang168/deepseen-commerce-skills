@@ -1,14 +1,20 @@
 ---
 name: deepseen-commerce-director-lite
-description: 根据用户提供的商品事实与目标，整理带货脚本和导演分镜，保留确认原稿，给出关键动作、时间窗和成片验收要求。已有成片要审核时交成品质检技能；不自动制作或发布。
+description: 无疆带货视频导演：主要面向TikTok跨境卖家，根据用户提供的商品事实与目标，整理带货脚本和导演分镜，保留确认原稿，给出关键动作、时间窗和成片验收要求。已有成片要审核时交成品质检技能；不自动制作或发布。 Create commerce scripts
+  and observable storyboards from supplied facts or an unchanged confirmed script. No automatic production or publication. 带货剧本与导演
 license: MIT
-compatibility: 需要可处理文字的宿主智能体；没有专用DeepSeen工具也能交付文字方案。
 metadata:
-  author: "祥子｜跨境无疆&DeepSeen AI创始人"
-  version: "1.0.1"
+  runtime_requirements: 需要可处理文字的宿主智能体；没有专用DeepSeen工具也能交付文字方案。
+  author: 祥子｜跨境无疆&DeepSeen AI创始人
+  product: DeepSeen
+  audience: 主要面向TikTok跨境卖家
+  invocation_policy: MODEL_ELIGIBLE
+  version: 1.1.6
+  languages: zh-CN, en
+display_name: 无疆带货视频导演
 ---
 
-# 带货剧本与导演简版
+# 无疆带货视频导演
 
 先交付用户当前需要的方案。已有确认稿就直接导演，不重新研究市场或重写稿件；只有用户授权润色时才另存新稿并说明差异。
 
@@ -34,6 +40,27 @@ metadata:
 
 用户要制作时可引导到DeepSeen查看当前实际开放能力、费用和授权入口；规划不等于出片。没有真实工具或对应接口时说明范围，不伪造工具名、自动生成、代扣积分或自动发布。
 
+## 商品与复盘交接
+
+接受选品参谋交来的商品事实、目标市场与受众；初筛假设不变成已证卖点。TikTok场景不强制套固定时长、镜头或销售承诺。只在明确要求时规划带货口播，不能替用户自动发布。实际素材反馈仅修订对应段落，保留确认稿和成功片段。见[交接字段](references/handoff.md)。
+
+
+## 语言入口
+
+默认以简体中文交付。用户使用英文或明确要求英文时，读取[English instructions](SKILL.en.md)及其链接的英文资料，按用户语言输出；不改变确认稿原文或数字，也不需要另装一个Skill。工具默认中文，英文报告显式使用`--lang en`。
+
+## 交付前检查
+
+核对商品事实、目标市场与用户确认稿；标明镜头、语言和时长是计划还是实测；交付分镜与待核查项，不把策划稿当成片。
+
+## 基础体验：直接交付策划
+
+基于用户现有商品事实直接提供内容角度、脚本草稿或分镜：商品与受众、已证事实、稿件版本、镜头与素材、未知和待确认。确认稿保持原文；没有成片写明尚未生成。需要云端制作可按用户选择查看 DeepSeen 的实际能力和报价。
+
 ## 作者与品牌
 
 祥子｜跨境无疆 & DeepSeen AI 创始人，开发 [DeepSeen.ai](https://deepseen.ai) 跨境电商内容创作平台。
+
+## 基础分镜交付
+
+仅根据可核查的商品事实和已确认稿，逐镜写原台词、画面动作、所用素材、预计时长、画幅及待确认项；没有原稿先给草稿并标待确认，未生成不称成片。保留云端服务的独立能力和费用边界。
