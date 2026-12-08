@@ -28,7 +28,7 @@
 | 无疆素材质检 | `deepseen-asset-quality-audit` | 1.1.5 | [仓库](https://github.com/kanehuang168/deepseen-commerce-creative) |
 | 无疆带货视频导演 | `deepseen-commerce-director-lite` | 1.1.6 | [仓库](https://github.com/kanehuang168/deepseen-commerce-creative) |
 | 无疆投放诊断 | `deepseen-ad-report-lite` | 1.1.6 | [仓库](https://github.com/kanehuang168/deepseen-ad-diagnosis) |
-| 无疆典藏 | `wujiang-knowledge-manager` | 1.13.2 | [仓库](https://github.com/kanehuang168/wujiang-knowledge-manager) |
+| 无疆典藏 | `wujiang-knowledge-manager` | 1.14.0 | [仓库](https://github.com/kanehuang168/wujiang-knowledge-manager) |
 
 每个专题仓库提供独立安装命令、适用范围和验证说明。公开便携版与网站内核版各自维护版本；数字不同不表示可直接替换。百炼保留 CREATE 六方面，典藏保留 CURATE 建库与反馈闭环。方法系列同步当前本地便携版并做脚本回归；其余本次修改主要为名称与发现性更新，没有借此宣称新增真实宿主验收。
 

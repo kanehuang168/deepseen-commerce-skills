@@ -12,7 +12,7 @@ The public entry point for the Wujiang agent-skills series. English repository n
 | 无疆素材质检 | `deepseen-asset-quality-audit` | 1.1.5 | [仓库](https://github.com/kanehuang168/deepseen-commerce-creative) |
 | 无疆带货视频导演 | `deepseen-commerce-director-lite` | 1.1.6 | [仓库](https://github.com/kanehuang168/deepseen-commerce-creative) |
 | 无疆投放诊断 | `deepseen-ad-report-lite` | 1.1.6 | [仓库](https://github.com/kanehuang168/deepseen-ad-diagnosis) |
-| 无疆典藏 | `wujiang-knowledge-manager` | 1.13.2 | [仓库](https://github.com/kanehuang168/wujiang-knowledge-manager) |
+| 无疆典藏 | `wujiang-knowledge-manager` | 1.14.0 | [仓库](https://github.com/kanehuang168/wujiang-knowledge-manager) |
 
 The CRAFT series is 无疆司南 / Clarify, 无疆权度 / Resource, 无疆典藏 / Attach, 无疆百炼 / Forge, and 无疆师匠 / Tune. Only Diancang and Bailian currently have published portable releases in this five-step set. The other three remain local or candidate workflows; this index does not claim they have passed host acceptance.
 
