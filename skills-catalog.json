@@ -79,9 +79,10 @@
       "skillId": "wujiang-knowledge-manager",
       "displayName": "无疆典藏",
       "previousTitle": "无疆典藏",
-      "version": "1.13.2",
+      "version": "1.14.0",
       "url": "https://github.com/kanehuang168/wujiang-knowledge-manager",
-      "releaseType": "portable"
+      "releaseType": "portable",
+      "releaseUrl": "https://github.com/kanehuang168/wujiang-knowledge-manager/releases/tag/v1.14.0"
     },
     {
       "displayName": "无疆司南",
